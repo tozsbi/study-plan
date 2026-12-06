@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة مذاكرتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA an exam-week timetable printed on a board: hanging times, one red signal for what's next
+   PICTURE the day's schedule itself, large, with the exam countdown as a red readout
+   COLOUR white ground, black ink, signal red, one grey
+   TYPE Readex Pro for titles and figures + IBM Plex Sans Arabic for text
+   LAYOUT laptop: schedule wide on the start side, controls column beside it; phone: title, countdown, schedule, controls */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--red:light-dark(#e4002b,#ff4258);--grey:light-dark(#686868,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f5f5f5,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-top:10px solid var(--ink);padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--grey);margin:8px 0 0}
+.count{display:flex;align-items:center;gap:14px;background:var(--red);color:#fff;padding:12px 20px;border-radius:4px}
+.count .num{font-size:clamp(40px,6vw,60px);line-height:1;font-weight:700}
+.count small{display:block;font-size:15px;opacity:.92}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;margin:0 0 12px;font-weight:700}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:8px 12px;min-height:44px;font:inherit;cursor:pointer;text-align:start}
+.day b{display:block;font-size:15px}.day span{font-size:13px;color:var(--grey)}
+.day[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.day[aria-pressed=true] span{color:inherit;opacity:.8}
+.day.ex{border-color:var(--red)}
+.sched{list-style:none;margin:16px 0 0;padding:0;border-top:3px solid var(--ink)}
+.s{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.s .t{font-family:"Readex Pro",sans-serif;font-size:clamp(24px,3.4vw,34px);font-weight:500;white-space:nowrap;min-width:3.4em;font-variant-numeric:tabular-nums}
+.s .n{font-size:18px;font-weight:600}.s .k{display:block;font-size:14px;color:var(--grey);font-weight:400}
+.s.next .t{color:var(--red)}
+.s.ok .n,.s.ok .t{color:var(--grey);text-decoration:line-through}
+.s.exam{background:var(--red);color:#fff;padding-inline:14px;border-bottom:0}.s.exam .k{color:#fff;opacity:.9}
+.chk{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.s.ok .chk{background:var(--ink);color:var(--bg)}
+.empty{padding:28px 0;color:var(--grey)}
+.panel{border:1.5px solid var(--line);border-radius:4px;padding:18px;margin-bottom:20px}
+label{font-size:14px;color:var(--grey);display:block;margin-bottom:4px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:12px}
+.subj{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,.9fr) 44px;gap:8px;margin-bottom:8px;align-items:center}
+@media(max-width:480px){.subj{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.subj .nm{grid-column:1/-1}}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:4px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:none;color:var(--ink)}
+.x{width:44px;height:44px;border:1.5px solid var(--line);background:none;color:var(--grey);border-radius:4px;font-size:20px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.timer{text-align:center}
+.timer .num{font-size:clamp(56px,9vw,84px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.timer .acts{justify-content:center}
+.prog{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.prog .v{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:20px;border-top:3px solid var(--ink);padding-top:18px}
+.tips h3{font-size:17px;margin:0 0 4px}.tips p{margin:0;color:var(--grey)}
+.note{font-size:13px;color:var(--grey);margin-top:10px}
+textarea{width:100%;min-height:160px;font:inherit;font-size:14px;margin-top:10px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px}
+footer{color:var(--grey);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.s.next .t{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>خطة مذاكرتي للسنة التحضيرية</h1>
+    <p class="sub">اكتب موادك ومواعيد اختباراتها، والخطة تتوزع تلقائيًا حسب الصعوبة وقرب الاختبار.</p>
+  </div>
+  <div class="count" id="count"></div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <section aria-labelledby="h-plan">
+    <h2 id="h-plan">جدول اليوم</h2>
+    <div class="days" id="days" role="group" aria-label="أيام الخطة"></div>
+    <ol class="sched" id="sched"></ol>
+    <div class="acts">
+      <button class="btn ghost" id="copy" type="button">انسخ خطة اليوم</button>
+    </div>
+    <textarea id="out" hidden readonly aria-label="نص الخطة"></textarea>
+  </section>
+
+  <aside>
+    <div class="panel timer" aria-labelledby="h-t">
+      <h2 id="h-t">مؤقّت الجلسة</h2>
+      <div class="num" id="clock" aria-live="polite">50:00</div>
+      <div id="tl" class="sub" style="margin:0"></div>
+      <div class="acts">
+        <button class="btn" id="go" type="button">ابدأ</button>
+        <button class="btn ghost" id="rs" type="button">من جديد</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>التقدّم في كل مادة</h2>
+      <div id="prog"></div>
+    </div>
+
+    <div class="panel">
+      <h2>إعدادات الخطة</h2>
+      <div class="row">
+        <div><label for="wd">ساعات أيام الدوام</label><input id="wd" type="number" min="0" max="12" step="0.5"></div>
+        <div><label for="we">ساعات الجمعة والسبت</label><input id="we" type="number" min="0" max="14" step="0.5"></div>
+        <div><label for="st">أبدأ الساعة</label><input id="st" type="time"></div>
+        <div><label for="ln">طول الجلسة (دقيقة)</label><select id="ln"><option value="25">٢٥ + ٥ راحة</option><option value="50">٥٠ + ١٠ راحة</option><option value="90">٩٠ + ٢٠ راحة</option></select></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>موادي واختباراتها</h2>
+      <div id="subs"></div>
+      <div class="acts">
+        <button class="btn" id="add" type="button">أضف مادة</button>
+        <button class="btn ghost" id="reset" type="button">ارجع للمثال</button>
+      </div>
+      <p class="note">المواد والتواريخ المكتوبة مثال للمسار العلمي، عدّلها حسب جدولك. بياناتك تنحفظ في جهازك فقط.</p>
+    </div>
+  </aside>
+</div></main>
+
+<section class="band" aria-labelledby="h-tips" style="padding-top:0"><div class="wrap">
+  <h2 id="h-tips">كيف تستفيد من الخطة</h2>
+  <div class="tips">
+    <div><h3>ابدأ بالأصعب</h3><p>أول جلسة في اليوم يكون تركيزك فيها أعلى، فخلّها للمادة اللي صعّبتها.</p></div>
+    <div><h3>حلّ أكثر مما تقرأ</h3><p>في الرياضيات والفيزياء والكيمياء، حل الأسئلة يثبّت الفهم أكثر من إعادة قراءة الشرح.</p></div>
+    <div><h3>الجوال بعيد</h3><p>وقت الجلسة حط الجوال في غرفة ثانية، وارجع له في وقت الراحة بس.</p></div>
+    <div><h3>آخر يوم مراجعة</h3><p>اليوم اللي قبل الاختبار تعطيه الخطة لمادة الاختبار تقريبًا كله: راجع ملخصاتك والأسئلة اللي غلطت فيها.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">مشاركة في مسابقة أفضل محتوى رقمي – وحدة السنة التحضيرية</div></footer>
+
+<script>
+{
+const AR='٠١٢٣٤٥٦٧٨٩',ar=v=>String(v).replace(/\d/g,d=>AR[d]);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diffD=(a,b)=>Math.round((parse(key(b))-parse(key(a)))/864e5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const LV=['سهلة','متوسطة','صعبة'];
+const BRK={25:5,50:10,90:20};
+
+const sample=()=>({wd:3,we:5,st:'16:00',ln:50,done:{},subs:[
+  ['الرياضيات (تفاضل وتكامل)',4,3],['الفيزياء العامة',6,3],['الكيمياء العامة',8,2],
+  ['اللغة الإنجليزية',10,2],['مهارات الحاسب',11,1],['مهارات التعلم والتفكير',12,1]
+].map(([name,off,diff],i)=>({id:'s'+i,name,exam:key(addD(today,off)),diff}))});
+
+let S;
+try{S=JSON.parse(localStorage.getItem('plan-v1'))}catch(e){}
+if(!S||!Array.isArray(S.subs))S=sample();
+const save=()=>{try{localStorage.setItem('plan-v1',JSON.stringify(S))}catch(e){}};
+let sel=key(today);
+
+// builds the schedule for N days: day before an exam goes mostly to that subject, the rest by smooth weighted round-robin
+function build(){
+  const last=S.subs.reduce((m,s)=>Math.max(m,diffD(today,parse(s.exam))),0);
+  const N=Math.min(Math.max(last+1,7),21),len=+S.ln,brk=BRK[len]||10,cur={},plan=[];
+  for(let i=0;i<N;i++){
+    const d=addD(today,i),k=key(d),wkend=d.getDay()===5||d.getDay()===6;
+    const exams=S.subs.filter(s=>s.exam===k);
+    const act=S.subs.filter(s=>parse(s.exam)>d&&s.name.trim());
+    const slots=Math.floor((wkend?+S.we:+S.wd)*60/(len+brk));
+    const seq=[];
+    const tom=act.filter(s=>diffD(d,parse(s.exam))===1);
+    let rest=slots;
+    if(tom.length){const take=Math.min(rest,Math.ceil(slots*.75));for(let j=0;j<take;j++)seq.push(tom[j%tom.length]);rest-=take}
+    const w=act.map(s=>s.diff*(1+6/Math.max(1,diffD(d,parse(s.exam)))));
+    const tot=w.reduce((a,b)=>a+b,0);
+    for(let j=0;j<rest&&act.length;j++){
+      let bi=0;act.forEach((s,x)=>{cur[s.id]=(cur[s.id]||0)+w[x];if(cur[s.id]>cur[act[bi].id])bi=x});
+      cur[act[bi].id]-=tot;seq.push(act[bi]);
+    }
+    const [h,m]=(S.st||'16:00').split(':').map(Number);
+    plan.push({k,d,exams,items:seq.map((s,j)=>{const t=h*60+m+j*(len+brk);return{s,t,id:k+'#'+j+'#'+s.id}})});
+  }
+  return plan;
+}
+const hm=t=>ar(pad(Math.floor(t/60)%24)+':'+pad(t%60));
+const fmt=(d,o)=>d.toLocaleDateString('ar-SA-u-ca-gregory',o);
+
+function render(){
+  const plan=build();
+  if(!plan.find(p=>p.k===sel))sel=plan[0].k;
+  // countdown
+  const up=S.subs.filter(s=>s.name.trim()&&parse(s.exam)>=today).sort((a,b)=>parse(a.exam)-parse(b.exam))[0];
+  const c=document.getElementById('count');
+  if(up){const n=diffD(today,parse(up.exam));c.innerHTML=n===0?`<span class="num">اليوم</span><span><small>اختبار</small>${esc(up.name)}</span>`:`<span class="num">${ar(n)}</span><span><small>${n===1?'يوم باقي على':n<=10?'أيام باقية على':'يومًا باقيًا على'}</small>${esc(up.name)}</span>`;c.hidden=false}else c.hidden=true;
+  // day chips
+  document.getElementById('days').innerHTML=plan.map(p=>`<button type="button" class="day${p.exams.length?' ex':''}" data-k="${p.k}" aria-pressed="${p.k===sel}"><b>${p.k===key(today)?'اليوم':esc(fmt(p.d,{weekday:'long'}))}</b><span>${esc(fmt(p.d,{day:'numeric',month:'long'}))}</span></button>`).join('');
+  // schedule
+  const p=plan.find(x=>x.k===sel);
+  const nowM=new Date().getHours()*60+new Date().getMinutes();
+  const nxt=p.k===key(today)?p.items.find(it=>!S.done[it.id]&&it.t+(+S.ln)>nowM):null;
+  document.getElementById('h-plan').textContent=p.k===key(today)?'جدول اليوم':'جدول '+fmt(p.d,{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('sched').innerHTML=
+    p.exams.map(s=>`<li class="s exam"><span class="t">اختبار</span><span class="n">${esc(s.name)}<span class="k">بالتوفيق، نم بدري قبله</span></span><span></span></li>`).join('')+
+    (p.items.length?p.items.map(it=>{const ok=!!S.done[it.id];const left=diffD(p.d,parse(it.s.exam));
+      return `<li class="s${ok?' ok':''}${it===nxt?' next':''}"><span class="t">${hm(it.t)}</span><span class="n">${esc(it.s.name)}<span class="k">${left===1?'مراجعة نهائية، الاختبار بكرة':ar(+S.ln)+' دقيقة · باقي '+ar(left)+' '+(left<=10?'أيام':'يومًا')}</span></span><button type="button" class="chk" data-id="${it.id}" aria-label="${ok?'ألغِ إنجاز':'أنجزت'} جلسة ${esc(it.s.name)}">✓</button></li>`}).join('')
+    :`<li class="empty">${S.subs.some(s=>parse(s.exam)>p.d)?'ما فيه وقت مذاكرة محدد لهذا اليوم، زد الساعات من الإعدادات.':'خلصت اختباراتك. ارتاح، تستاهل.'}</li>`);
+  // progress
+  const all=plan.flatMap(x=>x.items);
+  document.getElementById('prog').innerHTML=S.subs.filter(s=>s.name.trim()).map(s=>{const mine=all.filter(i=>i.s.id===s.id),d=mine.filter(i=>S.done[i.id]).length,pc=mine.length?Math.round(d/mine.length*100):0;
+    return `<div class="prog"><span>${esc(s.name)}</span><span class="bar"><i style="width:${pc}%"></i></span><span class="v">${ar(d)}/${ar(mine.length)}</span></div>`}).join('')||'<p class="sub">أضف مادة عشان يظهر تقدّمك.</p>';
+  // timer label
+  if(!run){secs=(+S.ln)*60;tick()}
+  document.getElementById('tl').textContent=nxt?'الجلسة الجاية: '+nxt.s.name:'';
+  save();
+}
+
+function renderSubs(){
+  document.getElementById('subs').innerHTML=S.subs.map((s,i)=>`<div class="subj">
+    <input class="nm" id="n${s.id}" data-i="${i}" data-f="name" value="${esc(s.name)}" aria-label="اسم المادة" placeholder="اسم المادة">
+    <input id="d${s.id}" type="date" data-i="${i}" data-f="exam" value="${esc(s.exam)}" aria-label="تاريخ اختبار ${esc(s.name)}">
+    <select id="l${s.id}" data-i="${i}" data-f="diff" aria-label="صعوبة ${esc(s.name)}">${LV.map((l,x)=>`<option value="${x+1}"${s.diff==x+1?' selected':''}>${l}</option>`).join('')}</select>
+    <button type="button" class="x" data-del="${i}" aria-label="احذف ${esc(s.name)}">×</button></div>`).join('');
+}
+
+// timer
+let secs=0,run=null;
+const clock=document.getElementById('clock'),go=document.getElementById('go');
+function tick(){clock.textContent=ar(pad(Math.floor(secs/60))+':'+pad(secs%60))}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
+go.onclick=()=>{if(run){clearInterval(run);run=null;go.textContent='كمّل';return}
+  go.textContent='وقّف';run=setInterval(()=>{secs--;tick();if(secs<=0){clearInterval(run);run=null;go.textContent='ابدأ';beep();clock.textContent='راحة!';secs=(+S.ln)*60}},1000)};
+document.getElementById('rs').onclick=()=>{clearInterval(run);run=null;go.textContent='ابدأ';secs=(+S.ln)*60;tick()};
+
+// settings
+const F={wd:'wd',we:'we',st:'st',ln:'ln'};
+for(const f in F){const el=document.getElementById(F[f]);el.value=S[f];el.addEventListener('change',()=>{S[f]=f==='st'?el.value:Math.max(0,+el.value||0);render()})}
+
+document.getElementById('subs').addEventListener('change',e=>{const t=e.target;if(t.dataset.i==null)return;const s=S.subs[+t.dataset.i];
+  if(t.dataset.f==='exam'){if(!t.value){t.value=s.exam;return}s.exam=t.value}else if(t.dataset.f==='diff')s.diff=+t.value;else s.name=t.value;render()});
+document.getElementById('subs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.subs.splice(+b.dataset.del,1);renderSubs();render()});
+document.getElementById('add').onclick=()=>{S.subs.push({id:'s'+Date.now(),name:'',exam:key(addD(today,7)),diff:2});renderSubs();render();const ins=document.querySelectorAll('#subs .nm');ins[ins.length-1].focus()};
+document.getElementById('reset').onclick=()=>{S=sample();for(const f in F)document.getElementById(F[f]).value=S[f];renderSubs();render()};
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;sel=b.dataset.k;render()});
+document.getElementById('sched').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const id=b.dataset.id;if(S.done[id])delete S.done[id];else S.done[id]=1;render()});
+
+document.getElementById('copy').onclick=async()=>{
+  const p=build().find(x=>x.k===sel),out=document.getElementById('out');
+  const txt='خطة مذاكرة '+fmt(p.d,{weekday:'long',day:'numeric',month:'long'})+'\n'+
+    p.exams.map(s=>'اختبار: '+s.name).concat(p.items.map(it=>hm(it.t)+' – '+it.s.name)).join('\n');
+  try{await navigator.clipboard.writeText(txt);document.getElementById('copy').textContent='انسخت ✓';setTimeout(()=>document.getElementById('copy').textContent='انسخ خطة اليوم',1800)}
+  catch(e){out.hidden=false;out.value=txt;out.select()}
+};
+
+renderSubs();render();
+setInterval(()=>{if(!run)render()},60000);
+}
+</script>
+</body>
+</html>
